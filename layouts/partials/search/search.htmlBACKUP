@@ -1,0 +1,119 @@
+<div class="max-w-2xl mx-auto">
+  <input
+    id="search-input"
+    type="text"
+    placeholder="Rechercher une recette..."
+    class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-orange-400"
+  />
+
+  <div id="search-filters" class="flex flex-wrap gap-2 mt-3 hidden"></div>
+
+  <div id="search-results" class="space-y-4 mt-4 hidden"></div>
+
+  <p id="search-empty" class="text-gray-500 text-center py-6 hidden">
+    Aucun résultat trouvé.
+  </p>
+</div>
+
+<script type="module">
+  const input = document.getElementById('search-input');
+  const resultsEl = document.getElementById('search-results');
+  const filtersEl = document.getElementById('search-filters');
+  const emptyEl = document.getElementById('search-empty');
+
+  let pagefind;
+  let activeFilters = {};
+
+  async function loadPagefind() {
+    if (!pagefind) {
+      pagefind = await import('/pagefind/pagefind.js');
+      await pagefind.init();
+    }
+    return pagefind;
+  }
+
+  async function renderFilters() {
+    const pf = await loadPagefind();
+    const filters = await pf.filters();
+
+    filtersEl.innerHTML = '';
+    const groups = ['Catégorie', 'Tag'];
+
+    groups.forEach((group) => {
+      if (!filters[group]) return;
+      Object.keys(filters[group]).forEach((value) => {
+        const btn = document.createElement('button');
+        btn.textContent = `${value} (${filters[group][value]})`;
+        btn.dataset.group = group;
+        btn.dataset.value = value;
+        btn.className =
+          'text-sm px-3 py-1 rounded-full border border-gray-300 hover:bg-orange-50 transition';
+        btn.addEventListener('click', () => toggleFilter(group, value, btn));
+        filtersEl.appendChild(btn);
+      });
+    });
+  }
+
+  function toggleFilter(group, value, btn) {
+    activeFilters[group] = activeFilters[group] || [];
+    const idx = activeFilters[group].indexOf(value);
+
+    if (idx > -1) {
+      activeFilters[group].splice(idx, 1);
+      btn.classList.remove('bg-orange-500', 'text-white', 'border-orange-500');
+    } else {
+      activeFilters[group].push(value);
+      btn.classList.add('bg-orange-500', 'text-white', 'border-orange-500');
+    }
+
+    runSearch(input.value);
+  }
+
+  async function runSearch(query) {
+    if (!query || query.length === 0) {
+      resultsEl.classList.add('hidden');
+      filtersEl.classList.add('hidden');
+      emptyEl.classList.add('hidden');
+      return;
+    }
+
+    const pf = await loadPagefind();
+    const cleanFilters = Object.fromEntries(
+      Object.entries(activeFilters).filter(([, v]) => v.length > 0)
+    );
+
+    const search = await pf.search(query, { filters: cleanFilters });
+
+    filtersEl.classList.remove('hidden');
+
+    if (search.results.length === 0) {
+      resultsEl.classList.add('hidden');
+      emptyEl.classList.remove('hidden');
+      return;
+    }
+
+    emptyEl.classList.add('hidden');
+    resultsEl.classList.remove('hidden');
+
+    const items = await Promise.all(search.results.map((r) => r.data()));
+
+    resultsEl.innerHTML = items
+      .map(
+        (item) => `
+      <a href="${item.url}" class="block p-3 rounded-lg border border-gray-200 hover:bg-orange-50 transition">
+        <h3 class="font-semibold text-gray-900">${item.meta.title || item.url}</h3>
+        <p class="text-sm text-gray-500 mt-1">${item.excerpt}</p>
+      </a>
+    `
+      )
+      .join('');
+  }
+
+  let debounce;
+  input.addEventListener('input', (e) => {
+    clearTimeout(debounce);
+    debounce = setTimeout(() => runSearch(e.target.value), 150);
+  });
+
+  renderFilters();
+</script>
