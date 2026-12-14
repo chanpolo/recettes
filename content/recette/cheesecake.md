@@ -38,6 +38,8 @@ difficulte:
 - 55 g de spéculoos
 - 80 g de beurre
 - Farine et eau pour le colmatage
+- *L'utilisation d'une farine style pois chiche permet un colmatage plus facile et plus hermétique*
+- *Éventuellement augmenter d'une dizaine de grammes le poids des spéculos et diminuer d'autant le poids des autres biscuits*
 ### Pour l'appareil
 - 450 g de [Philadelphia](https://fr.wikipedia.org/wiki/Philadelphia_cream_cheese#:~:text=Philadelphia%20Cream%20Cheese%2C%20ou%20fromage,la%20plus%20vendue%20au%20monde.&text=Logo%20de%20la%20marque.)
 - 125 g de yaourt brassé à la grecque 
@@ -67,7 +69,8 @@ difficulte:
 - Ajouter les zestes et le jus de citron
 - Continuer à mélanger brièvement
 ## Cuisson
-- Préchauffer le four **à 180°**
+- Préchauffer le four **à 180°**, sole + chaleur tournante
+- *Prévoir de cuire le cheesecake sur une* ***grille*** *et non sur une lèche-frite et positionner cette grille proche de la sole*
 - Au dernier moment, sortir la plaque avec la base du réfrigérateur
 - Verser l'appareil dans le moule
 - Bien vérifier que le moule ne s'est pas écarté, que l'étanchéité est maintenue

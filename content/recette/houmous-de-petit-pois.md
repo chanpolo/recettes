@@ -68,4 +68,5 @@ difficulte:
 ## Service
 - Décoration avec quelques petits pois concassés
 - Croquant avec un peu d'amandes torréfiées écrasées
+- Filet d'huile de sésame pour le goût
 
